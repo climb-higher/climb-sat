@@ -1310,7 +1310,7 @@ function viewProfile(){
   var out='<div class="pad stack">'
     +'<div class="card soft"><div class="row">'
       +'<div class="pavatar" style="background:'+avatarBg()+'">'+p.climber+'</div>'
-      +'<div class="grow"><b style="font-size:18px">'+(isGuest()||!p.name||p.name==="Climber"?"Hi SAT Climber":("Hi, "+esc(p.name)))+'</b>'+(isGuest()?"":' <span class="muted">@'+esc(p.username||"you")+'</span>')'
+      +'<div class="grow"><b style="font-size:18px">'+(isGuest()||!p.name||p.name==="Climber"?"Hi SAT Climber":("Hi, "+esc(p.name)))+'</b>'+(isGuest()?"":' <span class="muted">@'+esc(p.username||"you")+'</span>')
       +'<div class="muted tiny">Level '+L+' · '+esc(levelTitle(L))+' · '+state.xp+' XP</div></div>'
       +'<button class="btn ghost small" data-act="openEditProfile">Edit</button></div></div>'
     +'<div class="card"><div class="eyebrow">Your info</div>'
@@ -1940,7 +1940,8 @@ if(cloudReady()){
 function resumeLocalOrAuth(){
   var prev=currentUid();
   if(prev==="guest"){ SESSION.uid="guest"; bootUser(); if(state && state.screen==="onboarding"){ state.screen="home"; save(); render(); } }
-  else { state=defaultState(); render(); }
+  else if(prev){ SESSION.uid=prev; bootUser(); }
+  else { startGuest(); }
 }
 
 })();
