@@ -730,7 +730,7 @@ function siteHeader(tab){
   var items=[["home","Climb"],["learn","Learn"],["progress","Progress"],["generate","Quiz Lab"],["friends","Friends"],["tutor","Tutor"],["profile","Dashboard"]];
   var nav=items.map(function(x){ return '<button class="navlink'+(tab===x[0]?" on":"")+'" data-act="go" data-arg="'+x[0]+'">'+x[1]+'</button>'; }).join("");
   return '<header class="site-header"><div class="hwrap">'
-    +'<div class="brand" data-act="go" data-arg="home"><span class="logo">⛰️</span><span class="wordmark">Climb<span class="dot">.</span></span></div>'
+    +'<div class="brand" data-act="go" data-arg="home"><span class="logo">⛰️</span><span class="wordmark">Climb SAT</span></div>'
     +'<nav class="nav">'+nav+'</nav>'
     +'<div class="hstat"><span class="chip flame" title="Day streak">🔥 <span class="mono">'+state.streak.current+'</span></span>'
     +'<span class="chip xp" title="Level '+L+'">Lv <span class="mono">'+L+'</span></span></div>'
@@ -1310,7 +1310,7 @@ function viewProfile(){
   var out='<div class="pad stack">'
     +'<div class="card soft"><div class="row">'
       +'<div class="pavatar" style="background:'+avatarBg()+'">'+p.climber+'</div>'
-      +'<div class="grow"><b style="font-size:18px">'+(esc(p.name)||"Climber")+'</b> <span class="muted">@'+esc(p.username||"you")+'</span>'
+      +'<div class="grow"><b style="font-size:18px">'+(isGuest()||!p.name||p.name==="Climber"?"Hi SAT Climber":("Hi, "+esc(p.name)))+'</b>'+(isGuest()?"":' <span class="muted">@'+esc(p.username||"you")+'</span>')'
       +'<div class="muted tiny">Level '+L+' · '+esc(levelTitle(L))+' · '+state.xp+' XP</div></div>'
       +'<button class="btn ghost small" data-act="openEditProfile">Edit</button></div></div>'
     +'<div class="card"><div class="eyebrow">Your info</div>'
