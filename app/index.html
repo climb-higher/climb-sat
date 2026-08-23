@@ -567,6 +567,11 @@ if(CLOUD.supabaseUrl && CLOUD.supabaseAnonKey && window.supabase){
   });
 }
 function isGuest(){ return !SESSION.uid || SESSION.uid==="guest"; }
+function guestOpenOnHome(){
+  if(!isGuest() || !state) return;
+  var stay={session:1,test:1,summary:1,testresults:1};
+  if(!stay[state.screen]) state.screen="home";
+}
 function cloudReady(){ return !!supabaseClient; }
 
 function newAnonId(){
@@ -633,6 +638,7 @@ function startGuest(){
     state.profile.username="guest";
     initMastery(state);
   }
+  guestOpenOnHome();
   applyChrome(); save(); render();
   toast("⛰️","You're in","No account needed. Save later if you want this climb on other devices.");
 }
@@ -875,7 +881,7 @@ function viewHome(){
   var xpInto=state.xp-xpForLevel(L), xpSpan=xpForLevel(L+1)-xpForLevel(L);
   var goalPct=clamp(Math.round(state.todayCount/p.dailyGoal*100),0,100);
   return '<div class="pad stack">'
-    +'<div class="between"><div><div class="eyebrow">Your climb</div><h2>Hi '+(esc(p.name)||"climber")+' 👋</h2></div>'
+    +'<div class="between"><div><div class="eyebrow">Your climb</div><h2>'+(isGuest()||!p.name||p.name==="Climber"?"Hi SAT Climber":("Hi, "+esc(p.name)))+' 👋</h2></div>'
       +'<div class="ring" data-v="'+goalPct+'%" style="--p:'+goalPct+'" title="Today\'s goal"></div></div>'
     +'<div class="mtn-wrap">'+mountainSVG()
       +'<div class="goal-badge"><div class="tiny muted">🎯 GOAL</div><div class="mono" style="font-weight:800;color:var(--sun1)">'+p.targetScore+'</div></div>'
@@ -1914,7 +1920,7 @@ function bootUser(){
     if(!state.mastered)state.mastered={};
     if(!state.masteryRebased){ for(var mk in SKILLS){ state.mastery[mk]=(state.mastered&&state.mastered[mk])?100:0; } state.base0=0; state.masteryRebased=true; }
     if(!state.friendsSeedCleared){ state.friends=(state.friends||[]).filter(function(f){ return ["summit_sam","ava_climbs","maxpeak"].indexOf(f.u)<0; }); state.friendsSeedCleared=true; }
-    if(isGuest() && state.screen==="onboarding") state.screen="home"; }
+    guestOpenOnHome(); }
   else { state=defaultState(); state.screen="home"; var acct=curAcct(); if(acct){ if(acct.username)state.profile.username=acct.username; if(acct.name)state.profile.name=acct.name; } initMastery(state); }
   applyChrome(); render();
 }
@@ -1931,7 +1937,7 @@ if(cloudReady()){
 } else { resumeLocalOrAuth(); }
 function resumeLocalOrAuth(){
   var prev=currentUid();
-  if(prev==="guest"){ SESSION.uid="guest"; bootUser(); if(state && state.screen==="onboarding"){ state.screen="home"; save(); render(); } }
+  if(prev==="guest"){ SESSION.uid="guest"; bootUser(); guestOpenOnHome(); save(); render(); }
   else if(prev){ SESSION.uid=prev; bootUser(); }
   else { startGuest(); }
 }
