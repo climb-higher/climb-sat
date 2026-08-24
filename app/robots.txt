@@ -40,6 +40,4 @@ Allow: /
 User-agent: GrokBot
 Allow: /
 
-# Working host until climbwithsat.com DNS exists.
-Sitemap: https://climb-higher.github.io/climb-sat/sitemap.xml
-# Intended canonical host (not pointed yet): https://climbwithsat.com/sitemap.xml
+Sitemap: https://climbwithsat.com/sitemap.xml

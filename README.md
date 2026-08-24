@@ -2,9 +2,7 @@
 
 Free unofficial practice for the Digital SAT® exam. Climb 15 minutes a day.
 
-Live site (working host): https://climb-higher.github.io/climb-sat/
-
-Intended public URL: https://climbwithsat.com (domain is not pointed yet).
+Live site: https://climbwithsat.com/
 
 MIT licensed. Free unofficial practice. Built by a student. [Source on GitHub](https://github.com/climb-higher/climb-sat).
 
@@ -31,12 +29,12 @@ Climb SAT is for students 13 and older. Creating an account requires confirming 
 1. Create a Supabase project. In **Authentication → Providers**, enable Email and (optionally) Google. Turn on email confirmation and add the production URL under Authentication → URL Configuration.
 2. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor, then [`supabase/usage.sql`](supabase/usage.sql) for anonymous tried / weekly-active counts (no names, no ads).
 3. Set the project URL and **publishable/anon** key in `app/config.js`. Do not use a `service_role` key. The browser key is designed to be public; data protection comes from the RLS policies.
-4. In this repository, set GitHub Pages to **GitHub Actions**. The workflow deploys the `app/` folder. The live URL is `https://climb-higher.github.io/climb-sat/` until `climbwithsat.com` is pointed here.
+4. In this repository, set GitHub Pages to **GitHub Actions**. The workflow deploys the `app/` folder. The live URL is `https://climbwithsat.com/`.
 5. Use HTTPS. It is required for PWA installation and protects logins in transit.
 
 Edit this repository (`climb-sat`) when you change the hosted site.
 
-Crawlers: `app/robots.txt`, `app/sitemap.xml`, and `app/llms.txt` ship with the Pages site so ChatGPT, Claude, Perplexity, and others can read a plain description without running the game. When `climbwithsat.com` points here, update the host in those two files.
+Crawlers: `app/robots.txt`, `app/sitemap.xml`, and `app/llms.txt` ship with the Pages site so ChatGPT, Claude, Perplexity, and others can read a plain description without running the game. Canonical host in those files is `https://climbwithsat.com/`.
 
 ## Legal pages
 

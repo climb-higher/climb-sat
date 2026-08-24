@@ -4,9 +4,7 @@ Studying as a climb: pick a summit goal, and every skill you master lifts your c
 
 The hosted app uses real Supabase Auth (email/password and optional Google) and syncs climb progress across devices. Row Level Security keeps each student's row private.
 
-Product name: **Climb SAT**. Family: **Climb Higher**. Live site: https://climb-higher.github.io/climb-sat/
-
-Intended public host: https://climbwithsat.com (not pointed yet).
+Product name: **Climb SAT**. Family: **Climb Higher**. Live site: https://climbwithsat.com/
 
 Climb SAT is unofficial practice. Climb progress is not an official SAT® exam score. For students 13 and older. No ads.
 
